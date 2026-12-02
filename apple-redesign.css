@@ -1,0 +1,356 @@
+/* ============================================================================
+   Apple-style redesign for «Аудиогид по Рязани»
+   Только оформление. Контент, логика и аудио-файлы не меняются.
+   ============================================================================ */
+
+/* ---------- Базовые настройки ---------- */
+.sb-body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", "SF Pro Rounded", Inter, Roboto, "Segoe UI", Arial,
+    sans-serif;
+  color: #1d1d1f;
+  background: #ffffff;
+  letter-spacing: -0.01em;
+  font-feature-settings: "ss01" on, "cv01" on;
+}
+
+.sb-body .sb-font-title {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Rounded", "SF Pro Text", Inter, Roboto, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Контейнер — чуть шире и уже остальных норм */
+.sb-body .sb-container {
+  max-width: 1080px;
+}
+
+/* ============================================================================
+   HERO (первый экран)
+   ============================================================================ */
+#main.s-main-type-3 {
+  align-items: center;
+}
+
+#main.s-main-type-3 .sb-background-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 24, 0.25) 0%,
+    rgba(10, 14, 24, 0.45) 55%,
+    rgba(10, 14, 24, 0.72) 100%
+  );
+  opacity: 1 !important;
+}
+
+#main.s-main-type-3 .s-main-type-3__container {
+  padding-bottom: 48px;
+}
+
+#main.s-main-type-3 h1.sb-font-h1 {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+
+#main.s-main-type-3 .sb-text-opacity {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+#main.s-main-type-3 .sb-text-opacity font {
+  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  opacity: 0.96;
+  text-shadow: 0 1px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Шаги-стриптер (стрелка вниз) ---------- */
+#main .step-scroll-round {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+#main .step-scroll-arrow:before,
+#main .step-scroll-arrow:after {
+  background: #ffffff !important;
+}
+
+/* ============================================================================
+   Текстовые секции
+   ============================================================================ */
+#text-2.s-text-type-4,
+#text-3.s-text-type-2 {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+#text-2 .s-text-type-4__title,
+#text-3 .s-text-type-2 h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+#text-2 .s-text-type-4__description,
+#text-3 .sb-font-p3 {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #6e6e73;
+}
+
+/* Секция с заголовком «Аудиогид» */
+#text.s-text-type-1 {
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+#text.s-text-type-1 h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   CTA «Маршрут прогулки»
+   ============================================================================ */
+#call-to-action.s-call-to-action-type-1 {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+#call-to-action .sb-background {
+  background: #f5f5f7 !important; /* фирменный серый фон Apple */
+}
+#call-to-action h2.sb-font-h3 {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+#call-to-action a.sb-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0071e3 !important; /* Apple Blue */
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 14px 34px;
+  border-radius: 980px !important; /* pill-форма */
+  box-shadow: 0 4px 16px rgba(0, 113, 227, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+#call-to-action a.sb-button-primary:hover {
+  background: #0077ed !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 113, 227, 0.4);
+}
+#call-to-action a.sb-button-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ============================================================================
+   Карта (Яндекс)
+   ============================================================================ */
+#script .sb-container {
+  max-width: 1080px;
+  padding: 0 20px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* ============================================================================
+   Блок «Что вы увидите?» (карточки)
+   ============================================================================ */
+#advantages-blocks {
+  background: #f5f5f7;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+#advantages-blocks .sb-background {
+  background: #f5f5f7 !important;
+}
+#advantages-blocks h2 {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin-bottom: 44px;
+}
+
+#advantages-blocks .s-advantages-blocks-type-4__list {
+  margin: 0 -12px;
+}
+#advantages-blocks .s-advantages-blocks-type-4__item {
+  padding: 0 12px;
+}
+#advantages-blocks .s-advantages-blocks-type-4__wrapper {
+  background: #ffffff;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: 10px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#advantages-blocks .s-advantages-blocks-type-4__wrapper:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+}
+#advantages-blocks .s-advantages-blocks-type-4__image-wrapper {
+  border-radius: 20px;
+  overflow: hidden;
+}
+#advantages-blocks .s-advantages-blocks-type-4__image img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 0.4s ease;
+}
+#advantages-blocks .s-advantages-blocks-type-4__wrapper:hover img {
+  transform: scale(1.05);
+}
+#advantages-blocks .s-advantages-blocks-type-4__text-wrapper {
+  padding: 18px 14px 16px;
+}
+#advantages-blocks .s-advantages-blocks-type-4__text .sb-font-h5 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1d1d1f;
+}
+
+/* ============================================================================
+   Аудио-плееры (Apple Music / Podcasts стиль)
+   Селекторы выше по специфичности, чем внутренний стиль плеера.
+   ============================================================================ */
+#script-4 .sb-container_no-position {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1120px;
+  padding: 24px 20px 64px;
+}
+
+#script-4 .player {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border-radius: 24px !important;
+  padding: 16px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#script-4 .player:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12) !important;
+}
+
+#script-4 .cover {
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: #e8e8ed !important;
+  margin-bottom: 16px !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Круглая яблочная кнопка Play с blur-эффектом */
+#script-4 .play-btn {
+  width: 64px !important;
+  height: 64px !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.45) !important;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+#script-4 .play-btn:hover {
+  background: rgba(255, 255, 255, 0.42) !important;
+  transform: scale(1.04);
+}
+#script-4 .play-btn:active {
+  transform: scale(0.92);
+}
+#script-4 .play-btn svg {
+  width: 26px !important;
+  height: 26px !important;
+  fill: #ffffff !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  margin-left: 3px;
+}
+
+#script-4 .title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  color: #1d1d1f !important;
+  margin-bottom: 12px !important;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* Ползунок прогресса в Apple-стиле */
+#script-4 .timeline {
+  display: flex;
+  align-items: center;
+}
+#script-4 .timeline input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  background: #d9d9e0 !important;
+  outline: none !important;
+}
+#script-4 .timeline input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  background: #1d1d1f !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+  border: none !important;
+}
+#script-4 .timeline input[type="range"]::-moz-range-thumb {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  background: #1d1d1f !important;
+  border: 3px solid #ffffff !important;
+}
+
+/* ============================================================================
+   Адаптив / мобильные
+   ============================================================================ */
+@media screen and (max-width: 639px) {
+  #script-4 .sb-container_no-position {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 16px 14px 48px;
+  }
+  #call-to-action.s-call-to-action-type-1 {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  #advantages-blocks {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
